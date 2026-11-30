@@ -14,6 +14,10 @@
 // keypad : Yön ve fonksiyon tuşlarını aktif eder (esc, arrow keys vs)
 // set_escdelay : ESC tuşundaki 1 saniyelik bekleme gecikmesini 25 milisaniyeye indirir
 
+/*
+** EN: Reads the terminal size and computes the board origin.
+** TR: Terminal boyutunu okur ve tahtanin baslangic konumunu hesaplar.
+*/
 void	update_size(t_data *d)
 {
 	d->window_col = 0;
@@ -24,6 +28,10 @@ void	update_size(t_data *d)
 	d->start_x = (d->window_col - DRAW_COL) / 2;
 }
 
+/*
+** EN: Initializes ncurses. Input blocking is configured later by input mode.
+** TR: Ncurses'i baslatir. Input blocking modu daha sonra input mode ile ayarlanir.
+*/
 static void	init_screen(void)
 {
 	initscr();
@@ -34,6 +42,10 @@ static void	init_screen(void)
 	set_escdelay(25);
 }
 
+/*
+** EN: Checks color support and initializes all color pairs.
+** TR: Renk destegini kontrol eder ve tum renk ciftlerini baslatir.
+*/
 static bool	init_colors(void)
 {
 	int	black;
@@ -62,6 +74,10 @@ static bool	init_colors(void)
 	return (true);
 }
 
+/*
+** EN: Initializes the screen, terminal size, colors, and game fields.
+** TR: Ekrani, terminal boyutunu, renkleri ve oyun alanlarini baslatir.
+*/
 bool    init(t_data *d)
 {
 	init_screen();

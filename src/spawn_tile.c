@@ -1,5 +1,9 @@
 #include "spawn_tile.h"
 
+/*
+** EN: Counts how many empty cells remain on the board.
+** TR: Tahtada kac bos hucre kaldigini sayar.
+*/
 static int count_empty_cells(int board[4][4])
 {
     int count = 0;
@@ -10,6 +14,10 @@ static int count_empty_cells(int board[4][4])
     return count;
 }
 
+/*
+** EN: Places a new tile (2 or 4) in a random empty cell.
+** TR: Rastgele bos bir hucreye yeni tas (2 veya 4) yerlestirir.
+*/
 void spawn_tile(t_data *d)
 {
     int empty_count = count_empty_cells(d->board);

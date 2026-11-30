@@ -1,5 +1,9 @@
 #include "game_status.h"
 
+/*
+** EN: Checks whether the target value exists on the board.
+** TR: Hedef degerin tahtada olup olmadigini kontrol eder.
+*/
 bool has_win(int board[4][4], int target)
 {
     for (size_t i = 0; i < BOARD_SIZE; i++)
@@ -13,6 +17,10 @@ bool has_win(int board[4][4], int target)
     return false;
 }
 
+/*
+** EN: Checks for an empty cell or an adjacent equal pair.
+** TR: Bos bir hucre veya yan yana esit iki tas olup olmadigini kontrol eder.
+*/
 // Check for lose status 
 bool has_valid_move(int board[4][4])
 {

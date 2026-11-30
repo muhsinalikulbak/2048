@@ -1,6 +1,10 @@
 #include "draw.h"
 #include "libft.h"
 
+/*
+** EN: Draws the static wall and empty-cell background of the board.
+** TR: Tahtanin sabit duvar ve bos hucre arka planini cizer.
+*/
 void	draw_static_map(int start_y, int start_x)
 {
 	for (int i = 0; i < DRAW_ROW; i++)
@@ -15,6 +19,10 @@ void	draw_static_map(int start_y, int start_x)
 	}
 }
 
+/*
+** EN: Clears one cell-sized row before drawing a tile.
+** TR: Bir tas cizilmeden once hucre genisligindeki satiri temizler.
+*/
 void	clear_cell_row(int start_y, int start_x, int draw_y, int draw_x)
 {
 	for (int i = 0; i < CELL_W; i++)
@@ -23,6 +31,10 @@ void	clear_cell_row(int start_y, int start_x, int draw_y, int draw_x)
 	}
 }
 
+/*
+** EN: Converts a non-negative integer to a string without malloc.
+** TR: Negatif olmayan bir tamsayiyi malloc kullanmadan string'e cevirir.
+*/
 // str parse without call malloc
 static void	int_to_str(char buffer[], int num)
 {
@@ -52,6 +64,10 @@ static void	int_to_str(char buffer[], int num)
 	}
 }
 
+/*
+** EN: Draws the current score centered at the top of the screen.
+** TR: Guncel skoru ekranin ustunde ortalanmis olarak cizer.
+*/
 void	draw_score(t_data *d)
 {
 	char *str = "Score : ";
@@ -70,6 +86,10 @@ void	draw_score(t_data *d)
 	attroff(A_BOLD);
 }
 
+/*
+** EN: Draws the in-game menu and restart hints.
+** TR: Oyun icindeki menu ve yeniden baslatma ipuclarini cizer.
+*/
 void	draw_left_menu()
 {
 	attron(COLOR_PAIR(PAIR_MENU));
@@ -82,6 +102,10 @@ void	draw_left_menu()
 	attroff(A_BOLD);
 }
 
+/*
+** EN: Draws every tile value with its matching color.
+** TR: Her tas degerini uygun rengiyle cizer.
+*/
 void    draw_board(int board[4][4], int start_y, int start_x)
 {
 	int		mid;
@@ -120,6 +144,10 @@ void    draw_board(int board[4][4], int start_y, int start_x)
 }
 
 
+/*
+** EN: Animates text moving from the edges toward the center.
+** TR: Metni kenarlardan merkeze dogru hareket ederek canlandirir.
+*/
 void	draw_movable(int window_col, char	*str, int row)
 {
 	int len;
@@ -140,6 +168,10 @@ void	draw_movable(int window_col, char	*str, int row)
 	refresh();
 }
 
+/*
+** EN: Draws the main menu screen.
+** TR: Ana menu ekranini cizer.
+*/
 void	draw_menu(t_data *d)
 {
 	int		i;
@@ -167,6 +199,10 @@ void	draw_menu(t_data *d)
 	refresh();
 }
 
+/*
+** EN: Draws a centered win/lose message and restores text attributes.
+** TR: Ortalanmis kazanma/kaybetme mesajini cizer ve metin ozelliklerini geri alir.
+*/
 static void draw_status_message(t_data *d, char *message)
 {
 	attron(COLOR_PAIR(PAIR_16));
@@ -177,17 +213,29 @@ static void draw_status_message(t_data *d, char *message)
 	refresh();
 }
 
+/*
+** EN: Shows the win message.
+** TR: Kazanma mesajini gosterir.
+*/
 void draw_won(t_data *d)
 {
 	static char *won = "You win; press the Space key to continue, or the Esc key to menu.";
 	draw_status_message(d, won);
 }
+/*
+** EN: Shows the lose message.
+** TR: Kaybetme mesajini gosterir.
+*/
 void draw_lose(t_data *d)
 {
 	static char *lose = "You lose; press the R key to restart, or the Esc key to menu.";
 	draw_status_message(d, lose);
 }
 
+/*
+** EN: Draws all game-screen components together.
+** TR: Oyun ekranindaki tum bilesenleri birlikte cizer.
+*/
 void draw_game_components(t_data *d)
 {
 	draw_board(d->board, d->start_y, d->start_x);

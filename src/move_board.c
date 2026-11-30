@@ -3,6 +3,10 @@
 #include "move_horizontal.h"
 #include "spawn_tile.h"
 
+/*
+** EN: Returns true only if the board changed and an empty cell exists.
+** TR: Sadece tahta degistiyse ve bos bir hucre varsa true dondurur.
+*/
 static bool can_spawn_tile(int updated[4][4], int prev[4][4])
 {
     bool is_empty_tile = false;
@@ -21,6 +25,10 @@ static bool can_spawn_tile(int updated[4][4], int prev[4][4])
     return changed && is_empty_tile;
 }
 
+/*
+** EN: Copies one board into another.
+** TR: Bir tahtayi digerine kopyalar.
+*/
 static void copy_board(int src[4][4], int dest[4][4])
 {
     for (size_t i = 0; i < 4; i++)
@@ -28,6 +36,10 @@ static void copy_board(int src[4][4], int dest[4][4])
             dest[i][j] = src[i][j];
 }
 
+/*
+** EN: Applies the requested move and spawns a tile when needed.
+** TR: Istenen hamleyi uygular ve gerektiginde yeni tas olusturur.
+*/
 void move_board(t_data *d, int key, int *score)
 {
     int prev[4][4];

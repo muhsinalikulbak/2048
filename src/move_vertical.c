@@ -1,5 +1,9 @@
 #include "move_vertical.h"
 
+/*
+** EN: Merges and slides all tiles upward.
+** TR: Tum taslari yukari kaydirir ve birlestirir.
+*/
 // Calculate move up
 void  move_up(t_data *d, int *score) // 0,0 1,0 2,0 3,0 --- 0,1 1,1 1,2...
 {
@@ -38,6 +42,10 @@ void  move_up(t_data *d, int *score) // 0,0 1,0 2,0 3,0 --- 0,1 1,1 1,2...
     }
 }
 
+/*
+** EN: Merges and slides all tiles downward.
+** TR: Tum taslari asagi kaydirir ve birlestirir.
+*/
 // Calculate move down
 void  move_down(t_data *d, int *score)
 {

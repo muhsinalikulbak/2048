@@ -13,6 +13,10 @@
 #include "reset_board.h"
 #include "draw.h"
 
+/*
+** EN: Clears every cell of the board.
+** TR: Tahtadaki her hucreyi sifirlar.
+*/
 static void	reset_game_board(int board[4][4])
 {
 	for (int i = 0; i < BOARD_SIZE; i++)
@@ -24,6 +28,10 @@ static void	reset_game_board(int board[4][4])
 	}
 }
 
+/*
+** EN: Resets the game state, spawns two tiles, and redraws the screen.
+** TR: Oyun durumunu sifirlar, iki tas olusturur ve ekrani yeniden cizer.
+*/
 void	reset_board(t_data *d)
 {
 	erase();

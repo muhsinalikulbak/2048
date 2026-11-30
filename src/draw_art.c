@@ -1,5 +1,9 @@
 #include "draw.h"
 
+/*
+** EN: Draws the decorative 2048 fire logo.
+** TR: Dekoratif 2048 ates logosunu cizer.
+*/
 void	draw_2048_fire(t_data *d)
 {
 	static const char	*lines[] = {
@@ -27,7 +31,11 @@ void	draw_2048_fire(t_data *d)
 	refresh();
 }
 
-int	draw_2048_diagonal(int window_row, int window_col)
+/*
+** EN: Animates the diagonal 2048 title. Keys are pushed back for get_key.
+** TR: Capraz 2048 basligini canlandirir. Tuslar get_key icin geri konur.
+*/
+void	draw_2048_diagonal(int window_row, int window_col)
 {
 	int key = 0;
 
@@ -60,16 +68,25 @@ int	draw_2048_diagonal(int window_row, int window_col)
 		key = getch();
 		if (key == KEY_RESIZE)
 		{
+			/*
+			** EN: Put resize back so get_key can redraw after the burst.
+			** TR: Resize'i geri koy; get_key patlama bitince redraw yapsin.
+			*/
 			ungetch(KEY_RESIZE);
 			attroff(A_BOLD);
 			attroff(COLOR_PAIR(PAIR_4));
-			return KEY_RESIZE;
+			return ;
 		}
 		if (key == ' ' || key == ESC)
 		{
+			/*
+			** EN: Put the menu key back so get_key can handle it.
+			** TR: Menu tusunu geri koy; get_key islesin.
+			*/
+			ungetch(key);
 			attroff(A_BOLD);
 			attroff(COLOR_PAIR(PAIR_4));
-			return key;
+			return ;
 		}
 		mvaddstr(start_y + i, start_x, lines[i]);
 		refresh();
@@ -82,16 +99,25 @@ int	draw_2048_diagonal(int window_row, int window_col)
 		key = getch();
 		if (key == KEY_RESIZE)
 		{
+			/*
+			** EN: Put resize back so get_key can redraw after the burst.
+			** TR: Resize'i geri koy; get_key patlama bitince redraw yapsin.
+			*/
 			ungetch(KEY_RESIZE);
 			attroff(A_BOLD);
 			attroff(COLOR_PAIR(PAIR_4));
-			return KEY_RESIZE;
+			return ;
 		}
 		if (key == ' ' || key == ESC)
 		{
+			/*
+			** EN: Put the menu key back so get_key can handle it.
+			** TR: Menu tusunu geri koy; get_key islesin.
+			*/
+			ungetch(key);
 			attroff(A_BOLD);
 			attroff(COLOR_PAIR(PAIR_4));
-			return key;
+			return ;
 		}
 			
 		attron(COLOR_PAIR(PAIR_TITLE));
@@ -111,5 +137,4 @@ int	draw_2048_diagonal(int window_row, int window_col)
 
 	}
 	refresh();
-	return key;
 }

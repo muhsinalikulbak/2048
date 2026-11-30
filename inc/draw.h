@@ -15,7 +15,7 @@
 # include "game.h"
 
 void	draw_2048_fire(t_data *d);
-int     draw_2048_diagonal(int window_row, int window_col);
+void    draw_2048_diagonal(int window_row, int window_col);
 
 void	draw_static_map(int start_y, int start_x);
 void	clear_cell_row(int start_y, int start_x, int draw_y, int draw_x);

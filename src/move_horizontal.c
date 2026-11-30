@@ -1,5 +1,9 @@
 #include "move_horizontal.h"
 
+/*
+** EN: Merges and slides all tiles to the left.
+** TR: Tum taslari sola kaydirir ve birlestirir.
+*/
 // Calculate move left
 void  move_left(t_data *d, int *score)
 {
@@ -38,6 +42,10 @@ void  move_left(t_data *d, int *score)
     }
 }
 
+/*
+** EN: Merges and slides all tiles to the right.
+** TR: Tum taslari saga kaydirir ve birlestirir.
+*/
 // Calculate move right
 void  move_right(t_data *d, int *score)
 {
