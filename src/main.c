@@ -6,7 +6,7 @@
 /*   By: muhsin <muhsin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 11:21:07 by muhsin            #+#    #+#             */
-/*   Updated: 2026/11/30 21:05:27 by muhsin           ###   ########.fr       */
+/*   Updated: 2026/11/30 23:42:51 by muhsin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ static void game_loop(t_data *d)
 			
 			if (key == ESC)
 				break;
+		
 			erase();
 			draw_static_map(d->start_y, d->start_x);
 			draw_game_components(d);
