@@ -21,6 +21,11 @@
 # define BOARD_SIZE 4
 # define DRAW_ROW 25
 # define DRAW_COL 50
+# define CELL_W 10
+# define PITCH_Y 6
+# define PITCH_X 12
+# define TEXT_ROW 3
+# define TEXT_COL 2
 
 /// Bu terminal resize yapılırken nereyi çizdiğini
 // Kaybetmemesi için 
@@ -29,7 +34,7 @@ typedef enum e_state
 	STATE_MENU,
 	STATE_GAME,
 	STATE_QUIT
-}	state;
+}	t_state;
 
 enum e_const
 {
@@ -53,7 +58,7 @@ enum e_pair
 
 typedef struct s_data
 {
-	state	print_state;
+	t_state	print_state;
 	int		win_value;
 	bool	won;
 	int		score;

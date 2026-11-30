@@ -14,8 +14,6 @@
 # define RESET_BOARD_H
 # include "game.h"
 # include "spawn_tile.h"
-# include <ncurses.h>
 
 void	reset_board(t_data *d);
-void	draw_static_map(int start_y, int start_x);
 #endif

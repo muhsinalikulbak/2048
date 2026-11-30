@@ -18,6 +18,7 @@
 #include "move_board.h"
 #include "game_status.h"
 #include "init.h"
+#include "input.h"
 
 static bool is_valid_key(int key)
 {

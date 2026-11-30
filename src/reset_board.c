@@ -24,20 +24,6 @@ static void	reset_game_board(int board[4][4])
 	}
 }
 
-void	draw_static_map(int start_y, int start_x)
-{
-	for (int i = 0; i < DRAW_ROW; i++)
-	{
-		for (int j = 0; j < DRAW_COL; j++)
-		{
-			if (i % 6 == 0 || j % 12 == 0 || (j - 1) % 12 == 0)
-				mvaddch(start_y + i, start_x + j, ' ' | COLOR_PAIR(PAIR_WALL));
-			else
-				mvaddch(start_y + i, start_x + j, ' ' | COLOR_PAIR(PAIR_EMPTY));
-		}
-	}
-}
-
 void	reset_board(t_data *d)
 {
 	erase();

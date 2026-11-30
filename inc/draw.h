@@ -17,6 +17,7 @@
 void	draw_2048_fire(t_data *d);
 int     draw_2048_diagonal(int window_row, int window_col);
 
+void	draw_static_map(int start_y, int start_x);
 void	clear_cell_row(int start_y, int start_x, int draw_y, int draw_x);
 void	draw_movable(int window_col, char	*str, int row);
 void    draw_menu(t_data *d);

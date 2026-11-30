@@ -2,8 +2,7 @@
 #define INPUT_H
 
 #include "game.h"
-#include "draw.h"
 
-int     get_key(t_data *d, state draw_state);
+int     get_key(t_data *d, t_state draw_state);
 
 #endif

@@ -25,11 +25,13 @@ MAKEFLAGS += --silent
 SRCS		= src/main.c \
 			  src/reset_board.c \
 			  src/draw.c \
+			  src/draw_art.c \
 			  src/move_board.c \
 			  src/move_vertical.c \
 			  src/move_horizontal.c \
 			  src/game_status.c \
 			  src/init.c \
+			  src/input.c \
 			  src/spawn_tile.c
 OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 DEPS		= $(OBJS:.o=.d)

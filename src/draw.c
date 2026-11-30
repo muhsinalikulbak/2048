@@ -1,103 +1,23 @@
 #include "draw.h"
 #include "libft.h"
-#include "reset_board.h"
-#include "init.h"
 
-void	draw_2048_fire(t_data *d)
+void	draw_static_map(int start_y, int start_x)
 {
-	static const char	*lines[] = {
-		"    )    )      )  (      ",
-		" ( /( ( /(   ( /(  )\\ (   ",
-		" )(_)))\\())  )\\())((_))\\  ",
-		"((_) ((_)\\  ((_)\\   _((_) ",
-		"|_  )/  (_)| | (_) ( _ )  ",
-		" / /| () | |_  _|  / _ \\  ",
-		"/___|\\__/    |_|   \\___/ "
-	};
-
-	int	start_y = d->start_y - 10;
-	int start_x = (d->window_col - 25) / 2;
-	
-	
-	attron(COLOR_PAIR(PAIR_TITLE));
-	attron(A_BOLD);
-	for (int i = 0; i < 7; i++)
+	for (int i = 0; i < DRAW_ROW; i++)
 	{
-		mvaddstr(start_y + i, start_x, lines[i]);
+		for (int j = 0; j < DRAW_COL; j++)
+		{
+			if (i % PITCH_Y == 0 || j % PITCH_X == 0 || (j - 1) % PITCH_X == 0)
+				mvaddch(start_y + i, start_x + j, ' ' | COLOR_PAIR(PAIR_WALL));
+			else
+				mvaddch(start_y + i, start_x + j, ' ' | COLOR_PAIR(PAIR_EMPTY));
+		}
 	}
-	attroff(A_BOLD);
-	attroff(COLOR_PAIR(PAIR_TITLE));
-	refresh();
-}
-
-int	draw_2048_diagonal(int window_row, int window_col)
-{
-	int key = 0;
-
-	static const char	*lines[] = {
-		"                                          ,---.-,",
-		"                                   ,--,  '   ,'  '.",
-		"      ,----,     ,----..         ,--.'| /   /      \\",
-		"    .'   .' \\   /   /   \\     ,--,  | :.   ;  ,/.  :",
-		"  ,----,'    | /   .     : ,---.'|  : ''   |  | :  ;",
-		"  |    :  .  ;.   /   ;.  \\;   : |  | ;'   |  ./   :",
-		"  ;    |.'  /.   ;   /  ` ;|   | : _' ||   :       ,",
-		"  `----'/  ; ;   |  ; \\ ; |:   : |.'  | \\   \\     /",
-		"    /  ;  /  |   :  | ; | '|   ' '  ; :  ;   ,   '\\",
-		"   ;  /  /-, .   |  ' ' ' :\\   \\  .'. | /   /      \\",
-		"  /  /  /.`| '   ;  \\; /  | `---`:  | '.   ;  ,/.  :",
-		"./__;      :  \\   \\  ',  /       '  ; |'   |  | :  ;",
-		"|   :    .'    ;   :    /        |  : ;'   |  ./   :",
-		";   | .'        \\   \\ .'         '  ,/ |   :      /",
-		"`---'            `---`           '--'   \\   \\   .'",
-		"                                         `---`-'"
-	};
-
-	int	start_y = (window_row - 16) / 2;
-	int	start_x = (window_col - 52) / 2;
-
-	attron(COLOR_PAIR(PAIR_4));
-	attron(A_BOLD);
-	for (int i = 0; i < 16; i++)
-	{
-		key = getch();
-		if (key == ' ' || key == ESC)
-			return key;
-		mvaddstr(start_y + i, start_x, lines[i]);
-		refresh();
-	}
-	attroff(A_BOLD);
-	attroff(COLOR_PAIR(PAIR_4));
-
-	for (int i = 0; i < 16; i++)
-	{
-		key = getch();
-		if (key == ' ' || key == ESC)
-			return key;
-			
-		attron(COLOR_PAIR(PAIR_TITLE));
-		attron(A_BOLD);
-		mvaddstr(start_y + i, start_x, lines[i]);
-		attroff(A_BOLD);
-		attroff(COLOR_PAIR(PAIR_TITLE));
-		refresh();
-		napms(60);
-
-		attron(COLOR_PAIR(PAIR_4));
-		attron(A_BOLD);
-		mvaddstr(start_y + i, start_x, lines[i]);
-		attroff(A_BOLD);
-		attroff(COLOR_PAIR(PAIR_4));
-		refresh();
-
-	}
-	refresh();
-	return key;
 }
 
 void	clear_cell_row(int start_y, int start_x, int draw_y, int draw_x)
 {
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < CELL_W; i++)
 	{
 		mvaddch(start_y + draw_y, start_x + draw_x + i, ' ' | COLOR_PAIR(PAIR_EMPTY));
 	}
@@ -174,10 +94,10 @@ void    draw_board(int board[4][4], int start_y, int start_x)
 	draw_x = 0;
 	for (int i = 0; i < 4; i++)
 	{
-		draw_y = i * 6 + 3;
+		draw_y = i * PITCH_Y + TEXT_ROW;
 		for (int j = 0; j < 4; j++)
 		{
-			draw_x = j * 12 + 2;
+			draw_x = j * PITCH_X + TEXT_COL;
 			
 			clear_cell_row(start_y, start_x, draw_y, draw_x);
 			if (board[i][j] == 0)
@@ -185,7 +105,7 @@ void    draw_board(int board[4][4], int start_y, int start_x)
 
 			pair = board[i][j] > 128 ? PAIR_128 : board[i][j];
 			int_to_str(buffer, board[i][j]);
-			mid = (10 - ft_strlen(buffer)) / 2;
+			mid = (CELL_W - ft_strlen(buffer)) / 2;
 
 			attron(COLOR_PAIR(pair));
 			attroff(A_BOLD);
@@ -247,21 +167,23 @@ void	draw_menu(t_data *d)
 	refresh();
 }
 
+static void draw_status_message(t_data *d, char *message)
+{
+	attron(COLOR_PAIR(PAIR_16));
+	attron(A_BOLD);
+	mvaddstr(d->window_row / 2 - 1, (d->window_col - ft_strlen(message)) / 2, message);
+	refresh();
+}
+
 void draw_won(t_data *d)
 {
 	static char *won = "You win; press the Space key to continue, or the Esc key to menu.";
-	attron(COLOR_PAIR(PAIR_16));
-	attron(A_BOLD);
-	mvaddstr(d->window_row / 2 - 1, (d->window_col - ft_strlen(won)) / 2, won);
-	refresh();
+	draw_status_message(d, won);
 }
 void draw_lose(t_data *d)
 {
 	static char *lose = "You lose; press the R key to restart, or the Esc key to menu.";
-	attron(COLOR_PAIR(PAIR_16));
-	attron(A_BOLD);
-	mvaddstr(d->window_row / 2 - 1, (d->window_col - ft_strlen(lose)) / 2, lose);
-	refresh();
+	draw_status_message(d, lose);
 }
 
 void draw_game_components(t_data *d)
