@@ -1,3 +1,4 @@
+![2048 demo](assets/demo.gif)
 # wong-kar-wai
 
 A terminal-based 2048 game written in C with ncurses.
