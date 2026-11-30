@@ -66,22 +66,11 @@ void	draw_2048_diagonal(int window_row, int window_col)
 	for (int i = 0; i < 16; i++)
 	{
 		key = getch();
-		if (key == KEY_RESIZE)
+		if (key == KEY_RESIZE || key == ' ' || key == ESC)
 		{
 			/*
-			** EN: Put resize back so get_key can redraw after the burst.
-			** TR: Resize'i geri koy; get_key patlama bitince redraw yapsin.
-			*/
-			ungetch(KEY_RESIZE);
-			attroff(A_BOLD);
-			attroff(COLOR_PAIR(PAIR_4));
-			return ;
-		}
-		if (key == ' ' || key == ESC)
-		{
-			/*
-			** EN: Put the menu key back so get_key can handle it.
-			** TR: Menu tusunu geri koy; get_key islesin.
+			** EN: Push the event/key back so get_key can handle it next.
+			** TR: Olayi/tusu geri koy; get_key bir sonraki adimda islesin.
 			*/
 			ungetch(key);
 			attroff(A_BOLD);
@@ -97,22 +86,11 @@ void	draw_2048_diagonal(int window_row, int window_col)
 	for (int i = 0; i < 16; i++)
 	{
 		key = getch();
-		if (key == KEY_RESIZE)
+		if (key == KEY_RESIZE || key == ' ' || key == ESC)
 		{
 			/*
-			** EN: Put resize back so get_key can redraw after the burst.
-			** TR: Resize'i geri koy; get_key patlama bitince redraw yapsin.
-			*/
-			ungetch(KEY_RESIZE);
-			attroff(A_BOLD);
-			attroff(COLOR_PAIR(PAIR_4));
-			return ;
-		}
-		if (key == ' ' || key == ESC)
-		{
-			/*
-			** EN: Put the menu key back so get_key can handle it.
-			** TR: Menu tusunu geri koy; get_key islesin.
+			** EN: Push the event/key back so get_key can handle it next.
+			** TR: Olayi/tusu geri koy; get_key bir sonraki adimda islesin.
 			*/
 			ungetch(key);
 			attroff(A_BOLD);

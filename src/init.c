@@ -96,9 +96,11 @@ bool    init(t_data *d)
 		return false;
 	}
 
+	if (WIN_VALUE > 0 && ((WIN_VALUE - 1) & WIN_VALUE) == 0)
+		d->win_value = WIN_VALUE;
+	else
+		d->win_value = 2048;
 	
-	// win value kontrolü yapılacak
-	d->win_value = WIN_VALUE;
 	d->score = 0;
 	d->won = false;
     return true;
