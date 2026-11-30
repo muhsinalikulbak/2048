@@ -99,7 +99,7 @@ void	clear_cell_row(int start_y, int start_x, int draw_y, int draw_x)
 {
 	for (int i = 0; i < 10; i++)
 	{
-			mvaddch(start_y + draw_y, start_x + draw_x + i, ' ' | COLOR_PAIR(PAIR_EMPTY));
+		mvaddch(start_y + draw_y, start_x + draw_x + i, ' ' | COLOR_PAIR(PAIR_EMPTY));
 	}
 }
 
