@@ -58,8 +58,19 @@ int	draw_2048_diagonal(int window_row, int window_col)
 	for (int i = 0; i < 16; i++)
 	{
 		key = getch();
+		if (key == KEY_RESIZE)
+		{
+			ungetch(KEY_RESIZE);
+			attroff(A_BOLD);
+			attroff(COLOR_PAIR(PAIR_4));
+			return KEY_RESIZE;
+		}
 		if (key == ' ' || key == ESC)
+		{
+			attroff(A_BOLD);
+			attroff(COLOR_PAIR(PAIR_4));
 			return key;
+		}
 		mvaddstr(start_y + i, start_x, lines[i]);
 		refresh();
 	}
@@ -69,8 +80,19 @@ int	draw_2048_diagonal(int window_row, int window_col)
 	for (int i = 0; i < 16; i++)
 	{
 		key = getch();
+		if (key == KEY_RESIZE)
+		{
+			ungetch(KEY_RESIZE);
+			attroff(A_BOLD);
+			attroff(COLOR_PAIR(PAIR_4));
+			return KEY_RESIZE;
+		}
 		if (key == ' ' || key == ESC)
+		{
+			attroff(A_BOLD);
+			attroff(COLOR_PAIR(PAIR_4));
 			return key;
+		}
 			
 		attron(COLOR_PAIR(PAIR_TITLE));
 		attron(A_BOLD);

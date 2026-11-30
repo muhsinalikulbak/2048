@@ -29,7 +29,6 @@ static void	init_screen(void)
 	initscr();
 	curs_set(0); // terminal küçükken burada kod patlıyor neden anlamadım buraya bak
 	noecho();
-	nodelay(stdscr, TRUE);
 	cbreak();
 	keypad(stdscr, TRUE);
 	set_escdelay(25);

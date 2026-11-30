@@ -91,7 +91,7 @@ static void game_loop(t_data *d)
 int	main(void)
 {
 	t_data	d;
-	int		key;
+	int		key = 0;
 	
 	if (!init(&d))
 		return 1;
@@ -99,6 +99,7 @@ int	main(void)
 	draw_movable(d.window_col, "WELCOME 2048 MADE IT BY Mkulbak", 0);
 	draw_menu(&d);
 	flushinp();
+	set_input_mode(STATE_MENU);
 	while (key != ' ' && key != ESC)
 	{
 		key = draw_2048_diagonal(d.window_row, d.window_col);
@@ -110,9 +111,11 @@ int	main(void)
 	while (key != ESC)
 	{
 		reset_board(&d);
+		set_input_mode(STATE_GAME);
 		game_loop(&d);
 		draw_menu(&d);
 		flushinp();
+		set_input_mode(STATE_MENU);
 		key = get_key(&d, STATE_MENU);
 		while (key != ' ' && key != ESC)
 		{

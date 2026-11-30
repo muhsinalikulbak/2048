@@ -172,6 +172,8 @@ static void draw_status_message(t_data *d, char *message)
 	attron(COLOR_PAIR(PAIR_16));
 	attron(A_BOLD);
 	mvaddstr(d->window_row / 2 - 1, (d->window_col - ft_strlen(message)) / 2, message);
+	attroff(A_BOLD);
+	attroff(COLOR_PAIR(PAIR_16));
 	refresh();
 }
 
