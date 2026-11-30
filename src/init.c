@@ -35,7 +35,7 @@ void	update_size(t_data *d)
 static void	init_screen(void)
 {
 	initscr();
-	curs_set(0); // terminal küçükken burada kod patlıyor neden anlamadım buraya bak
+	curs_set(0);
 	noecho();
 	cbreak();
 	keypad(stdscr, TRUE);
