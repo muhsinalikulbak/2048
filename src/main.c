@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include "game.h"
 #include "libft.h"
 #include "reset_board.h"

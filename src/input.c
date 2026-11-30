@@ -1,6 +1,7 @@
 #include "input.h"
 #include "draw.h"
 #include "init.h"
+#include "libft.h"
 
 static int	input_mode(t_state s)
 {
@@ -12,19 +13,35 @@ void	set_input_mode(t_state s)
 	timeout(input_mode(s));
 }
 
+static void	draw_unsupported_size(t_data *d)
+{
+	char	*message;
+	int		x;
+
+	message = "Terminal scale is unsupported";
+	x = (d->window_col - ft_strlen(message)) / 2;
+	if (x < 0)
+		x = 0;
+	erase();
+	mvaddstr(d->window_row / 2, x, message);
+	refresh();
+}
+
 static void	redraw_screen(t_data *d, t_state s)
 {
 	update_size(d);
+	if (d->start_x < 0 || d->start_y < 0)
+	{
+		draw_unsupported_size(d);
+		return ;
+	}
 	if (s == STATE_MENU)
 		draw_menu(d);
 	else if (s == STATE_GAME)
 	{
 		erase();
 		draw_static_map(d->start_y, d->start_x);
-		draw_board(d->board, d->start_y, d->start_x);
-		draw_left_menu();
-		draw_score(d);
-		draw_2048_fire(d);
+		draw_game_components(d);		
 	}
 }
 

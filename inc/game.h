@@ -32,8 +32,7 @@
 typedef enum e_state
 {
 	STATE_MENU,
-	STATE_GAME,
-	STATE_QUIT
+	STATE_GAME
 }	t_state;
 
 enum e_const
@@ -58,7 +57,6 @@ enum e_pair
 
 typedef struct s_data
 {
-	t_state	print_state;
 	int		win_value;
 	bool	won;
 	int		score;
